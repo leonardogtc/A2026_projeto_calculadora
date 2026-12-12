@@ -8,6 +8,7 @@ class CalcController {
         // `this` referencia a própria instância da calculadora.
         // O underline `_` no início do nome é uma convenção em JavaScript para indicar atributos privados
         // (que idealmente só devem ser acessados ou modificados por meio de métodos getters e setters).
+        this._operation = [];
 
         // Define o idioma/região (Português do Brasil) usado na formatação de data e hora.
         this._locale = "pt-BR";
@@ -50,6 +51,61 @@ class CalcController {
         events.split(' ').forEach(event => {
             element.addEventListener(event, fn, false);
         });
+    }
+
+    clearAll() {
+        this._operation = [];
+    }
+
+    cancelEntry() { 
+        this._operation.pop();
+    }
+
+    addOperation(value) {
+        this._operation.push();
+    }
+
+    setError() {
+        this.displayCalc = "Error";
+    }
+
+    execBtn(value) {
+        switch (value) {
+            case 'ac':
+                this.clearAll();
+                break;
+            case 'ce':
+                this.cancelEntry();
+                break;
+            case 'soma':
+                break;
+
+            case 'subtracao':
+                break;
+            case 'divisao':
+                break;
+            case 'multiplicacao':
+                break;
+            case 'porcento':
+                break;
+            case 'igual':
+                break;
+            case '0':
+            case '1':
+            case '2':
+            case '3':
+            case '4':
+            case '5':
+            case '6':
+            case '7':
+            case '8':
+            case '9':
+                this.addOperation(parseInt(value))
+                break;
+            default:
+                this.setError();
+                break;
+        }
     }
 
     // Método destinado a capturar os botões da calculadora e configurar seus eventos (como clique).

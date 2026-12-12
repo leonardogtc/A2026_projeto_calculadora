@@ -23,6 +23,9 @@ class CalcController {
 
         // Chama o método `initialize()` para preparar a calculadora assim que ela nasce.
         this.initialize();
+
+        // Chama o método `initButtonsEvents()` para ativar os eventos dos botões da calculadora.
+        this.initButtonsEvents();
     }
 
     // Método de inicialização: reúne tudo o que precisa acontecer logo quando a calculadora começa a funcionar.
@@ -39,12 +42,39 @@ class CalcController {
 
     }
 
+    // Método auxiliar para adicionar vários eventos de uma vez a um mesmo elemento.
+    // Recebe: o elemento HTML/SVG (`element`), uma string com eventos separados por espaço (`events`) e a função a executar (`fn`).
+    addEventListenerAll(element, events, fn) {
+        // `split(' ')` transforma a string de eventos em um array (ex: "click drag" -> ["click", "drag"]).
+        // `forEach` percorre cada nome de evento e registra o ouvinte no `element`.
+        events.split(' ').forEach(event => {
+            element.addEventListener(event, fn, false);
+        });
+    }
+
     // Método destinado a capturar os botões da calculadora e configurar seus eventos (como clique).
     initButtonsEvents() {
         // `document.querySelectorAll()` retorna uma lista (NodeList) com TODOS os elementos que combinam com o seletor.
         // `#buttons > g` pega todas as tags `<g>` que são filhas diretas de `#buttons` no SVG.
         // A vírgula `,` permite unir mais de um seletor na mesma busca (aqui, também os filhos `<g>` de `#parts`).
         let buttons = document.querySelectorAll("#buttons > g, #parts > g");
+
+        // Percorre cada botão encontrado na lista `buttons`.
+        buttons.forEach((btn, index) => {
+
+            // Usa nosso método auxiliar para escutar múltiplos eventos em cada botão (`btn`).
+            this.addEventListenerAll(btn, 'click drag', e => {
+                // Em elementos SVG, `className` é um objeto; usamos `.baseVal` para pegar a string com o nome da classe
+                // e `.replace("btn-", "")` para remover o prefixo e ficar apenas com o nome/valor do botão (ex: "btn-9" -> "9").
+                console.log(btn.className.baseVal.replace("btn-", ""));
+            });
+
+            // Altera o cursor para a "mãozinha" (`pointer`) ao passar o mouse ou interagir com o botão.
+            // Atenção: os nomes dos eventos devem ser separados apenas por ESPAÇO (sem vírgula), pois `addEventListenerAll` usa `split(' ')`.
+            this.addEventListenerAll(btn, 'mouseover mouseup mousedown', e => {
+                btn.style.cursor = "pointer";
+            });
+        });
     }
 
     // Atualiza os valores de data e hora exibidos no visor da calculadora.

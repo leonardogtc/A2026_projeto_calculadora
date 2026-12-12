@@ -9,15 +9,14 @@ class CalcController {
     }
 
     initialize() {
+        this.displayDate = this.currentDate.toLocaleDateString(this._locale);
+        this.displayTime = this.currentDate.toLocaleTimeString(this._locale);
 
-        let interval = setInterval(() => {
+        setInterval(() => {
             this.displayDate = this.currentDate.toLocaleDateString(this._locale);
             this.displayTime = this.currentDate.toLocaleTimeString(this._locale);
         }, 1000);
 
-        setTimeout(() => {
-            clearInterval(interval)
-        }, 10000)
     }
 
     get displayTime() {
